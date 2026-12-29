@@ -24,6 +24,7 @@
             dprint
             markdownlint-cli2
             typos
+            watchexec
           ];
         };
       }

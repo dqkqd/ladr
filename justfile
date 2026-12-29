@@ -1,8 +1,11 @@
+serve:
+  uv run serve.py --d _out/html-multi/
+
 watch:
-  uv run python -m http.server --d _out/html-multi
+  watchexec -e lean just build
 
 build:
-  lake run versoMain Main.lean
+  lake run versoMain ./Main.lean
 
 typos:
   typos
