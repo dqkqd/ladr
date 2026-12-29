@@ -1,4 +1,4 @@
-book
+_out/
 .direnv/
 LADR4e.pdf
-target/
+.lake/
