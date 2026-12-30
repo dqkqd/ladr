@@ -1,10 +1,4 @@
-# A Basic Verso Book
+# Linear Algebra Done Right in Lean4
 
-A minimal book built with Verso's Manual genre. Includes two chapters, with inline Lean code in the first.
-
-Build with:
-```
-lake run versoMain Main.lean
-```
-
-The generated site will be in `_out/html-multi/`.
+Lean4 implementation for all the theorems, exercises from the book [Linear Algebra
+Done Right](https://linear.axler.net/)
