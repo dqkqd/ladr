@@ -7,12 +7,13 @@ open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean
 
 #doc (Manual) "Complex Numbers" =>
+```lean -show
+namespace LADR
+```
 
 We represent complex number with two parts in ℝ: real and imagine
 
 ```lean
-namespace LADR
-
 @[ext]
 structure Complex where
   re: ℝ
@@ -331,4 +332,8 @@ instance : Pow ℂ ℕ where
 example: (⟨1, 2⟩ : ℂ) ^ 3 = ⟨-11, -2⟩ := by
   simp
   ext <;> simp <;> linear_combination
+```
+
+```lean -show
+end LADR
 ```
