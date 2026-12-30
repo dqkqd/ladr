@@ -185,6 +185,24 @@ instance : Neg ℂ where
       exact βenα.trans γenα.symm
   ```
 
+Subtraction on ℂ is addition with additive inverse, and be defined as
+  $$`β - α = β + (-α)`
+
+```lean
+instance : Sub ℂ where
+  sub z w := z + (-w)
+
+@[simp] lemma sub_re (α β: ℂ):
+  (α - β).re = α.re - β.re := rfl
+@[simp] lemma sub_im (α β: ℂ):
+  (α - β).im = α.im - β.im := rfl
+
+example : (⟨3,4⟩ : ℂ) - ⟨2,2⟩ = ⟨1,2⟩ := by
+  ext
+  . simp [sub_re]; ring
+  simp [sub_im]; ring
+```
+
 ### Multiplicative inverse
 
 Multiplicative inverse states that for all $`α ∈ ℂ` and $`α ≠ 0`:
@@ -208,20 +226,17 @@ noncomputable instance : Inv ℂ where
 
 : For all $`α ∈ ℂ, α ≠ 0`, $`β = α⁻¹` satisfies $`αβ = 1`.
   ```lean
-  lemma not_zero' {α : ℂ}:
-    α ≠ 0 → α.re ≠ 0 ∨ α.im ≠ 0 := by
+  lemma not_zero' {α : ℂ}: α ≠ 0 → α.re^2 + α.im^2 ≠ 0 := by
       simp [Complex.ext_iff]
-      intro h
-      by_cases h': α.re ≠ 0
-      . left; exact h'
-      simp at h'
-      right; exact h h'
+      intro ne0 h
+      have : α.re = 0 ∧ α.im = 0 := sq_add_sq_eq_zero.mp h
+      exact ne0 this.1 this.2
 
   theorem mul_inv': ∀ α : ℂ, α ≠ 0 → α * α⁻¹ = 1 := by
     intro α h
     ext
     . simp [← mul_div_assoc, ← sq, ← sub_div]
-      rcases not_zero' h <;> positivity
+      exact not_zero' h
     simp [← mul_div_assoc, ← add_div]
     left
     ring
@@ -236,10 +251,9 @@ noncomputable instance : Inv ℂ where
           intro ne0
           simp [Complex.ext_iff]
           intro h1 h2
-
-          have : z.re ^ 2 + z.im ^ 2 ≠ 0 := by
-            rcases not_zero' ne0 <;> positivity
-          rw [eq_div_iff this, eq_div_iff this,
+          rw [
+            eq_div_iff (not_zero' ne0),
+            eq_div_iff (not_zero' ne0),
             mul_add, mul_add, sq, sq]
 
           have heq1: z.im * w.re = -(z.re * w.im) := by
@@ -263,6 +277,28 @@ noncomputable instance : Inv ℂ where
       exact βenα.trans γenα.symm
   ```
 
+
+For $`α ≠ 0`, division on ℂ is defined by
+  $$`\frac{β}{α} = βα^{-1}`
+
+```lean
+noncomputable instance : Div ℂ where
+  div z w := z * w⁻¹
+
+@[simp] lemma div_re (α β: ℂ):
+  (β / α).re =
+    (α.re * β.re + α.im * β.im) / (α.re^2 + α.im^2) := by
+      have: β / α = β * α⁻¹ := rfl
+      simp [this]
+      linear_combination
+
+@[simp] lemma div_im (α β: ℂ):
+  (β / α).im =
+    (β.im * α.re - β.re * α.im) / (α.re^2 + α.im^2) := by
+      have: β / α = β * α⁻¹ := rfl
+      simp [this]
+      linear_combination
+```
 ### Distributive property
 
 For all $`α, β, γ ∈ ℂ`, we have $`γ(α + β) = γα + γβ`

@@ -1,8 +1,8 @@
 import VersoManual
-import Book
+import Book.Main
 
 open Verso.Genre Manual
 
-def main := manualMain (%doc Book) (config := {
+def main := manualMain (%doc Book.Main) (config := {
   extraCss := [include_str "custom.css"]
 })
