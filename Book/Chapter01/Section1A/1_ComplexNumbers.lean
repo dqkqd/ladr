@@ -305,9 +305,30 @@ For all $`α, β, γ ∈ ℂ`, we have $`γ(α + β) = γα + γβ`
 theorem distrib':
   ∀ α β γ : ℂ, γ * (α + β) = γ * α + γ * β := by
     intro α β γ
-    ext
-    . simp
-      linear_combination
-    simp
-    linear_combination
+    ext <;> simp <;> linear_combination
+```
+
+## Power
+
+Given a complex number $`α` and an integer $`n ∈ ℕ`,
+the power $`α^{n}` is defined as
+
+$$`α^{n} = \underbrace{α \cdots\cdots\cdots α}_{n \text{ times}}`
+
+
+```lean
+def npow (z : ℂ): ℕ → ℂ
+ | 0 => 1
+ | n + 1 => (npow z n) * z
+
+instance : Pow ℂ ℕ where
+  pow z n := npow z n
+
+@[simp] lemma pow_zero' (α : ℂ): α ^ 0 = 1 := rfl
+@[simp] lemma pow_succ' (α : ℂ) (n : ℕ):
+   α ^ (n + 1) = α ^ n * α := rfl
+
+example: (⟨1, 2⟩ : ℂ) ^ 3 = ⟨-11, -2⟩ := by
+  simp
+  ext <;> simp <;> linear_combination
 ```
