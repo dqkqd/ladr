@@ -6,9 +6,7 @@ import Mathlib.Tactic.LinearCombination
 open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean
 
-#doc (Manual) "ℝⁿ and ℂⁿ" =>
-
-# Complex number
+#doc (Manual) "Complex Numbers" =>
 
 We represent complex number with two parts in ℝ: real and imagine
 
@@ -55,9 +53,9 @@ example: (⟨2, 3⟩: ℂ) * ⟨4, 5⟩ = ⟨-7, 22⟩ := by
   . simp only [mul_im]; ring
 ```
 
-## Properties of complex arithmetic
+# Properties of complex arithmetic
 
-### Commutativity
+## Commutativity
 
 Commutativity property can be proved by unpacking addition and multiplication.
 
@@ -79,7 +77,7 @@ Commutativity property can be proved by unpacking addition and multiplication.
     . simp only [mul_im]; ring
   ```
 
-### Associativity
+## Associativity
 
 : Addition
   ```lean
@@ -99,7 +97,7 @@ Commutativity property can be proved by unpacking addition and multiplication.
     ext <;> simp only [mul_re, mul_im] <;> ring
   ```
 
-### Identities
+## Identities
 
 : Additive identity
 
@@ -141,7 +139,7 @@ Commutativity property can be proved by unpacking addition and multiplication.
     . simp only [mul_im, one_re, one_im]; ring
   ```
 
-### Additive inverse
+## Additive inverse
 
 Adidtive inverse states that for all $`α ∈ ℂ`:
   - Exists $`β ∈ ℂ`, such that $`α + β = 0`
@@ -203,7 +201,7 @@ example : (⟨3,4⟩ : ℂ) - ⟨2,2⟩ = ⟨1,2⟩ := by
   simp [sub_im]; ring
 ```
 
-### Multiplicative inverse
+## Multiplicative inverse
 
 Multiplicative inverse states that for all $`α ∈ ℂ` and $`α ≠ 0`:
   - Exists $`β ∈ ℂ`, such that $`αβ = 1`
@@ -299,7 +297,7 @@ noncomputable instance : Div ℂ where
       simp [this]
       linear_combination
 ```
-### Distributive property
+## Distributive property
 
 For all $`α, β, γ ∈ ℂ`, we have $`γ(α + β) = γα + γβ`
 
