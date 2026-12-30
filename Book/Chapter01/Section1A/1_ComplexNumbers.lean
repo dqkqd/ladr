@@ -67,6 +67,10 @@ example: (⟨2, 3⟩: ℂ) * ⟨4, 5⟩ = ⟨-7, 22⟩ := by
 
 ## Commutativity
 
+%%%
+tag := "complex-numbers-commutativity"
+%%%
+
 Commutativity property can be proved by unpacking addition and multiplication.
 
 : Addition
@@ -88,6 +92,10 @@ Commutativity property can be proved by unpacking addition and multiplication.
   ```
 
 ## Associativity
+
+%%%
+tag := "complex-numbers-associativity"
+%%%
 
 : Addition
   ```lean
@@ -151,6 +159,10 @@ Commutativity property can be proved by unpacking addition and multiplication.
 
 ## Additive inverse
 
+%%%
+tag := "complex-numbers-add-inverse"
+%%%
+
 Adidtive inverse states that for all $`α ∈ ℂ`:
   - Exists $`β ∈ ℂ`, such that $`α + β = 0`
   - Such $`β` is unique
@@ -213,10 +225,13 @@ example : (⟨3,4⟩ : ℂ) - ⟨2,2⟩ = ⟨1,2⟩ := by
 
 ## Multiplicative inverse
 
+%%%
+tag := "complex-numbers-mul-inverse"
+%%%
+
 Multiplicative inverse states that for all $`α ∈ ℂ` and $`α ≠ 0`:
   - Exists $`β ∈ ℂ`, such that $`αβ = 1`
   - Such $`β` is unique
-
 
 For $`α = a + bi`, we can define its multiplicative inverse with
 $$`\frac{1}{α} = \frac{1}{a + bi} = \frac{(a - bi)}{(a + bi)(a - bi)} = \frac{a - bi}{a^2 + b^2} = \frac{a}{a^2 + b^2} + \left(-\frac{b}{a^2 + b^2}\right) i`
@@ -309,6 +324,10 @@ noncomputable instance : Div ℂ where
 ```
 ## Distributive property
 
+%%%
+tag := "complex-numbers-distrib"
+%%%
+
 For all $`α, β, γ ∈ ℂ`, we have $`γ(α + β) = γα + γβ`
 
 ```lean
@@ -331,7 +350,7 @@ def npow (z : ℂ): ℕ → ℂ
  | 0 => 1
  | n + 1 => (npow z n) * z
 
-instance : Pow ℂ ℕ where
+local instance : Pow ℂ ℕ where
   pow z n := npow z n
 
 @[simp] lemma pow_zero' (α : ℂ): α ^ 0 = 1 := rfl

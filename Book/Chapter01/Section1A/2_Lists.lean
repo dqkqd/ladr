@@ -77,7 +77,7 @@ end
 
 ### $`F^{n}` definition
 ```lean -show
-namespace List
+namespace Lists
 ```
 
 $`F^{n}` is the set of all lists of length n.
@@ -161,6 +161,12 @@ theorem neg_add_cancel': ∀ x : Fn F n, -x + x = 0 := by
   exact neg_add_cancel (x i)
 ```
 
+Subtraction can be defined as
+```lean
+instance : Sub (Fn F n) where
+  sub x y := x + (-y)
+```
+
 ### Scalar multiplication
 
 The product of a number $`c ∈ F` and a vector in $`x ∈ F^{n}`
@@ -168,11 +174,16 @@ is defined by
 $$`cx = c(x_1,\cdots,x_n) = (cx_1,\cdots,cx_n)`
 
 ```lean
-instance : SMul F (Fn F n) where
-  smul c x := fun i ↦ c * (x i)
+instance : HMul F (Fn F n) (Fn F n) where
+  hMul c x := fun i ↦ c * (x i)
+```
+
+```lean
+instance : HDiv (Fn F n) F (Fn F n) where
+  hDiv x c := c⁻¹ * x
 ```
 
 ```lean -show
-end List
+end Lists
 end LADR
 ```
