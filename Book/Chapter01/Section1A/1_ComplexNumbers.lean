@@ -7,6 +7,11 @@ open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean
 
 #doc (Manual) "Complex Numbers" =>
+
+%%%
+tag := "complex-numbers"
+%%%
+
 ```lean -show
 namespace LADR
 ```
@@ -20,6 +25,10 @@ structure Complex where
   im: ℝ
 
 scoped notation "ℂ" => Complex
+```
+
+```lean -show
+namespace Complex
 ```
 
 Addition in ℂ is defined by $`(a + bi) + (c + di) = (a + c) + (b + d)i`.
@@ -113,7 +122,7 @@ Commutativity property can be proved by unpacking addition and multiplication.
   Then the additive identity property holds because
   $$`α + 0 = (a + bi) + (0 + 0i) = (a + 0) + (b + 0)i = a + bi`.
   ```lean
-  theorem zero_add': ∀ (α : ℂ), α + 0 = α := by
+  theorem zero_add': ∀ (α : ℂ), 0 + α = α := by
     intro α
     ext
     . simp only [add_re, zero_re]; ring
@@ -133,7 +142,7 @@ Commutativity property can be proved by unpacking addition and multiplication.
   Then the multiplicative identity holds because
   $$`α1 = (a + bi)(1 + 0i) = a1 - b0 + (a0 + b1)i = a + bi`
   ```lean
-  theorem mul_one': ∀ (α : ℂ), α * 1 = α := by
+  theorem one_mul': ∀ (α : ℂ), 1 * α = α := by
     intro α
     ext
     . simp only [mul_re, one_re, one_im]; ring
@@ -159,7 +168,7 @@ instance : Neg ℂ where
 
 : For all $`α ∈ ℂ`, $`β = -α` satisfies $`α + β = 0`.
   ```lean
-  theorem add_inv': ∀ α : ℂ, α + (-α) = 0 := by
+  theorem neg_add_cancel': ∀ α : ℂ, -α + α = 0 := by
     intro α
     ext
     . simp only [zero_re, add_re, neg_re]; ring
@@ -231,7 +240,7 @@ noncomputable instance : Inv ℂ where
       have : α.re = 0 ∧ α.im = 0 := sq_add_sq_eq_zero.mp h
       exact ne0 this.1 this.2
 
-  theorem mul_inv': ∀ α : ℂ, α ≠ 0 → α * α⁻¹ = 1 := by
+  theorem mul_inv_cancel': ∀ α : ℂ, α ≠ 0 → α * α⁻¹ = 1 := by
     intro α h
     ext
     . simp [← mul_div_assoc, ← sq, ← sub_div]
@@ -303,8 +312,8 @@ noncomputable instance : Div ℂ where
 For all $`α, β, γ ∈ ℂ`, we have $`γ(α + β) = γα + γβ`
 
 ```lean
-theorem distrib':
-  ∀ α β γ : ℂ, γ * (α + β) = γ * α + γ * β := by
+theorem left_distrib':
+  ∀ γ α β: ℂ, γ * (α + β) = γ * α + γ * β := by
     intro α β γ
     ext <;> simp <;> linear_combination
 ```
@@ -335,5 +344,6 @@ example: (⟨1, 2⟩ : ℂ) ^ 3 = ⟨-11, -2⟩ := by
 ```
 
 ```lean -show
+end Complex
 end LADR
 ```
