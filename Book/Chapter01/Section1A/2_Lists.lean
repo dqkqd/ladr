@@ -54,6 +54,11 @@ end
 ```
 
 ## $`F^{n}` definition
+
+%%%
+tag := "F^n definition"
+%%%
+
 ```lean -show
 namespace Lists
 ```
