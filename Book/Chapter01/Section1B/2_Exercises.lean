@@ -186,6 +186,89 @@ of the requirements listed in the definition of a vector space. Which one?
   end
   ```
 
-```lean
+: 6. Let $`\infty` and $`-\infty` denote two distinct objects, neither of which is in ℝ.
+Define an addition and scalar multipliation on $`ℝ \cup \{ \infty, -\infty \}`
+as you could guess from the notation. Specifically, the sum and product of two real
+numbers is as usual, and for $`t \in ℝ` define
+
+  $$`
+  t\infty =
+  \begin{cases}
+  -\infty & \text{if } t < 0, \\
+  0 &  \text{if } t = 0, \\
+  \infty & \text{if } t > 0, \\
+  \end{cases}
+
+  \quad
+
+  t(-\infty) =
+  \begin{cases}
+  \infty & \text{if } t < 0, \\
+  0 & \text{if } t = 0, \\
+  -\infty & \text{if } t > 0, \\
+  \end{cases}
+  `
+
+  and
+
+  $$`
+  \begin{aligned}
+  &t + \infty = \infty + t = \infty + \infty = \infty, \\
+  &t + (-\infty) = (-\infty) + t = (-\infty) + (-\infty) = -\infty, \\
+  &\infty + (-\infty) = (-\infty) + \infty = 0.
+  \end{aligned}
+  `
+
+  With these operations of addition and scalar multiplication,
+  is $`ℝ \cup \{ \infty, -\infty \}` a vector space over ℝ? Explain.
+
+  No $`ℝ \cup \{ \infty, -\infty \}` does not satisfy the associativity property,
+  so it cannot be a vector space over ℝ.
+  $$`((-\infty) + \infty) + \infty = 0 + \infty = \infty`
+  and
+  $$`(-\infty) + (\infty + \infty) = (-\infty) + \infty = 0`
+
+  ```lean
+  inductive RCup
+    | real (value : ℝ)
+    | inf
+    | minf
+
+  instance : Add RCup where
+    add x y :=
+      match (x, y) with
+        | (.real x, .real y) => .real (x + y)
+        | (.real _, .inf) | (.inf, .real y) | (.inf, .inf)
+          => .inf
+        | (.real _, .minf) | (.minf, .real y) | (.minf, .minf)
+          => .minf
+        | (.inf, .minf) | (.minf, .inf) => .real 0
+
+  noncomputable instance : HMul ℝ RCup RCup where
+    hMul t r :=
+      match r with
+        | .real r => .real (t * r)
+        | .inf =>
+          if t > 0 then
+            .inf
+          else if t = 0 then
+            .real 0
+          else
+            .minf
+        | .minf =>
+          if t > 0 then
+            .minf
+          else if t = 0 then
+            .real 0
+          else
+            .inf
+
+  example: ∃ x y z : RCup, (x + y) + z ≠ x + (y + z) := by
+    use .minf, .inf, .inf
+    intro h
+    contradiction
+  ```
+
+```lean -show
 end LADR
 ```
