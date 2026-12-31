@@ -13,31 +13,9 @@ open Verso.Genre.Manual.InlineLean
 namespace LADR
 ```
 
-# Definition
+# $`F^{n}`
 
-## List
-
-A list of n elements ($`n \ge 0`) is a ordered collection of $`n` elements.
-
-```lean
--- we use the core `List` in lean
-#check List
-
--- Two lists are equal iff they have the same length
-example : [1,2,3] = [1,2,3] := -- equal
-  by trivial
-example : [1,2,3] ≠ [1,3,2] := -- different elements
-  by trivial
-example : [1,2,3,4] ≠ [1,2,3] := -- different length
-  by trivial
-
--- The empty list
-#eval (List.nil : List ℝ)
-```
-
-## $`F^{n}`
-
-### Field
+## Field
 
 {ref "complex-numbers"}[Complex Number] can be declared as Field.
 
@@ -75,13 +53,13 @@ noncomputable instance : Field ℂ :=
 end
 ```
 
-### $`F^{n}` definition
+## $`F^{n}` definition
 ```lean -show
 namespace Lists
 ```
 
 $`F^{n}` is the set of all lists of length n.
-$$`F^{n} = {{(x_1,\cdots,x_n) : x_k \in 𝔽, k = 1, \cdots, n }}`
+$$`F^{n} = \{ (x_1,\cdots,x_n) : x_k \in 𝔽, k = 1, \cdots, n \}`
 
 Which can be simply represented as a set of functions in Lean.
 One function of the set represents a list,
@@ -92,7 +70,7 @@ variable (F : Type*) [Field F] (n : ℕ)
 abbrev Fn := Fin n → F
 ```
 
-For example, {lean}`Fn ℝ 2` can represent $`ℝ^{2}` by
+For example, {lean}`Fn ℝ 2` can represent $`ℝ^{2}`
 ```lean
 -- all pair in ℝ² can be represent in R2
 example:
@@ -106,7 +84,7 @@ example:
     use f
 ```
 
-### Addition
+## Addition
 
 Addition in $`F^{n}` is defined as
 $$`(x_1,\cdots,x_n) + (y_1,\cdots,y_n) = (x_1+y_1,\cdots,x_n+y_n)`
@@ -127,13 +105,15 @@ theorem add_comm' : ∀ x y : Fn F n, x + y = y + x := by
   exact add_comm (x i) (y i)
 ```
 
-### Zero
+## Zero
 
 Define $`0 ∈ F^{n}` as an element $`(0,\cdots,0)`.
 
 ```lean
 instance : Zero (Fn F n) where
   zero := fun _ ↦ 0
+
+#eval (0 : (Fn ℚ 3))
 ```
 
 Then for all element $`x ∈ F^{n}`, we have $`0 + x = x`.
@@ -145,12 +125,14 @@ theorem zero_add': ∀ x : Fn F n, 0 + x = x := by
   exact zero_add (x i)
 ```
 
-### Additive inverse
+## Additive inverse
 
-Define additive inverse of `x = (x_1,\cdots,x_n)` is `-x = (-x_1,\cdots,-x_n)`.
+Define additive inverse of $`x = (x_1,\cdots,x_n)` is `-x = (-x_1,\cdots,-x_n)`.
 ```lean
 instance : Neg (Fn F n) where
   neg x := fun i ↦ -(x i)
+
+#eval -(![1,2,3] : Fn ℚ 3)
 ```
 
 Then the additive inverse property holds
@@ -165,9 +147,11 @@ Subtraction can be defined as
 ```lean
 instance : Sub (Fn F n) where
   sub x y := x + (-y)
+
+#eval (![1,2,3] : Fn ℚ 3) - ![2,2,2]
 ```
 
-### Scalar multiplication
+## Scalar multiplication
 
 The product of a number $`c ∈ F` and a vector in $`x ∈ F^{n}`
 is defined by
@@ -176,11 +160,15 @@ $$`cx = c(x_1,\cdots,x_n) = (cx_1,\cdots,cx_n)`
 ```lean
 instance : HMul F (Fn F n) (Fn F n) where
   hMul c x := fun i ↦ c * (x i)
+
+#eval 3 * (![1,2,3] : Fn ℚ 3)
 ```
 
 ```lean
 instance : HDiv (Fn F n) F (Fn F n) where
   hDiv x c := c⁻¹ * x
+
+#eval (![3,6,9] : Fn ℚ 3) / 3
 ```
 
 ```lean -show
