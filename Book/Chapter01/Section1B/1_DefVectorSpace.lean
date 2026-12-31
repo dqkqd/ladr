@@ -273,10 +273,9 @@ $$`(αf)(x) = αf(x)`
 
 : Subtraction on $`V` can be defined as $`v - w = v + (-w)`
 
-  Example with $`F^{S}`
   ```lean
-  instance (S : Type*) : Sub (FS F S) where
-    sub f g := f + (-g)
+  instance : Sub V where
+    sub v w := v + (-w)
   ```
 
 : The number 0 times a vector: $`0v = 0` for all $`v \in V`.

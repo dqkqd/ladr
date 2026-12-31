@@ -1,0 +1,191 @@
+import VersoManual
+
+import Mathlib.Basic.Real.Basic
+
+import Book.Chapter01.Section1B.«1_DefVectorSpace»
+
+open Verso.Genre Manual
+open Verso.Genre.Manual.InlineLean
+
+#doc (Manual) "Exercises 1B" =>
+
+```lean -show
+namespace LADR
+open VectorSpace
+variable {V : Type*} (F : Type*) [Field F]
+  [Add V] [Zero V] [Neg V] [HMul F V V] [VectorSpace F V]
+```
+
+: 1. Prove that $`-(-v) = v` for all $`v \in V`
+
+  $`-v` has two additive inverses:
+    - $`-(-v)`: because $`-(-v) + (-v) = 0`
+    - $`v`: because $`v + (-v) = 0`
+  Therefore they must be equal.
+
+  ```lean
+  include F
+  example: ∀ v: V, -(-v) = v := by
+    intro v
+    apply (uniq_add_inv F (-v) (-(-v)) v)
+    . show (-(-v) + (-v)) = 0
+      rw [neg_add_cancel F]
+    . show v + -v = 0
+      rw [← add_comm F]
+      rw [neg_add_cancel F]
+  ```
+
+: 2. Suppose $`a \in F, v \in V`, and $`av = 0`. Prove that $`a = 0` or $`v = 0`
+
+  Suppose $`a \ne 0`, because $`a` is an element of a Field, there exists $`a⁻¹`
+  such that $`aa⁻¹ = 1`.
+  So, we have
+  $$`v = 1v = (aa⁻¹)v = a⁻¹(av) = a⁻¹0 = 0`
+
+  ```lean
+  example: ∀ a : F, ∀ v: V, a * v  = 0 → a = 0 ∨ v = 0 := by
+    intro a v h
+    by_cases h': a = 0
+    . left; exact h'
+    right
+    calc
+      v = (1 : F) * v := by symm; rw [one_mul v]
+      _ = (a * a⁻¹) * v := by
+        symm
+        rw [mul_inv_cancel₀ h']
+      _ = (a⁻¹ * a) * v := by rw [mul_comm]
+      _ = a⁻¹ * (a * v) := by rw [VectorSpace.mul_assoc]
+      _ = a⁻¹ * (0 : V) := by rw [h]
+      _ = 0 := by rw [mul_zero]
+  ```
+
+: 3. Suppose $`v, w \in V`, Explain why there exists a unique $`x \in V` such that $`v + 3x = w`.
+
+  Exists $`x`: Take $`x = 3⁻¹(w - v)`, we have
+    $$`
+    \begin{aligned}
+    v + 3x
+      &= v + 3(3⁻¹(w - v)) = v + (3\times 3⁻¹)(w - v) \\
+      &= v + 1(w - v) = v + w - v = (v + -v) + w = 0 + w = w
+    \end{aligned}
+    `
+
+  ```lean
+  -- assump F is R or C, so this holds true
+  axiom three_ne_zero: (3 : F) ≠ 0
+
+  example: ∀ v w: V, ∃ x : V, v + (3 : F) * x = w := by
+    intro v w
+    use (3⁻¹ : F) * (w - v)
+    calc
+      v + (3 : F) * ((3⁻¹ : F) * (w - v))
+        = v + (3 * 3⁻¹ : F) * (w - v)
+        := by rw [← VectorSpace.mul_assoc]
+      _ = v + (1 : F) * (w - v) := by
+        rw [mul_inv_cancel₀ (three_ne_zero F)]
+      _ = v + (w - v) := by rw [one_mul (w - v)]
+      _ = v + (w + -v) := by rfl
+      _ = v + (-v + w) := by rw [add_comm F w]
+      _ = (v + -v) + w := by rw [← add_assoc F]
+      _ = (-v + v) + w := by rw [add_comm F v]
+      _ = 0 + w := by rw [neg_add_cancel F]
+      _ = w := by rw [zero_add F]
+  ```
+
+  $`x` is unique: Suppose there are $`x` and $`y` satisfy the requirement
+    $$`
+    \begin{aligned}
+    x &= 3⁻¹(3x) = 3⁻¹(3x + 0) = 3⁻¹(3x + v - v) \\
+      &= 3⁻¹(w - v) = 3⁻¹(3y + v - v) = 3⁻¹(3y + 0) = 3⁻¹(3y) = y
+    \end{aligned}
+    `
+
+  ```lean
+  include F
+  example: ∀ v w x y: V,
+    v + (3 : F) * x = w → v + (3 : F) * y = w → x = y := by
+    intro v w x y hx hy
+    calc
+      x = (1 : F) * x := by rw [one_mul x]
+      _ = (3⁻¹ * 3 : F) * x := by
+        rw [← mul_comm, mul_inv_cancel₀ (three_ne_zero F)]
+      _ = (3⁻¹ : F) * ((3 : F) * x) := by
+        rw [VectorSpace.mul_assoc]
+      _ = (3⁻¹ : F) * (0 + (3 : F) * x) := by rw [zero_add F]
+      _ = (3⁻¹ : F) * ((-v + v) + (3 : F) * x) := by
+        rw [neg_add_cancel F]
+      _ = (3⁻¹ : F) * (-v + (v + (3 : F) * x)) := by
+        rw [← add_assoc F]
+      _ = (3⁻¹ : F) * (-v + w) := by rw [hx]
+      _ = (3⁻¹ : F) * (-v + (v + (3 : F) * y)) := by rw [← hy]
+      _ = (3⁻¹ : F) * ((-v + v) + (3 : F) * y) := by
+        rw [← add_assoc F]
+      _ = (3⁻¹ : F) * (0 + (3 : F) * y) := by
+        rw [← neg_add_cancel F]
+      _ = (3⁻¹ : F) * ((3 : F) * y) := by
+        rw [zero_add F]
+      _ = (3⁻¹ * 3 : F) * y := by rw [← VectorSpace.mul_assoc]
+      _ = (1 : F) * y := by
+        rw [mul_comm, mul_inv_cancel₀ (three_ne_zero F)]
+      _ = y := by rw [one_mul y]
+  ```
+
+: 4. The empty set is not a vector space. The empty set fails to satisfy only one
+of the requirements listed in the definition of a vector space. Which one?
+
+  That is the additive identity one, the empty set does not contain the zero element.
+
+: 5. Show that in the definition of a vector space, the additive inverse condition can be replaced with the condition that
+  $`0v = 0` for all $`v \in V`.
+
+  We have
+  $$`
+  \begin{aligned}
+  0v &= (-1 + 1)v  &&\text{Because 0 is a number in field} \\
+     &= (-1)v + 1v &&\text{Distributive property} \\
+     &= (-1)v + v  &&\text{multiplicative identity} \\
+  \end{aligned}
+  `
+  So $`(-1)v` is the additive inverse in the vector space $`V`.
+
+
+  ```lean
+  class VectorSpace'
+    (F' V': Type*) [Field F']
+    [Add V'] [Zero V'] [HMul F' V' V'] where
+    -- commutativity
+    add_comm: ∀ u v : V', u + v = v + u
+    -- associativity
+    add_assoc: ∀ u v w : V', u + v + w = u + (v + w)
+    mul_assoc: ∀ a b : F', ∀ v : V', a * b * v = a * (b * v)
+    -- additive identity
+    zero_add: ∀ v : V', 0 + v = v
+    -- multiplicative identity
+    one_mul: ∀ v : V', (1 : F') * v = v
+    -- distributive properties
+    mul_add: ∀ a : F', ∀ u v : V', a * (u + v) = a * u + a * v
+    add_mul: ∀ a b : F', ∀ v : V', (a + b) * v = a * v + b * v
+
+    -- new property
+    zero_mul: ∀ v : V', (0 : F') * v = 0
+
+  section
+  variable {V' : Type*} (F' : Type*) [Field F']
+    [Add V'] [Zero V'] [HMul F' V' V'] [VectorSpace' F' V']
+
+  -- additive inverse
+  example: ∀ v : V', (-1 : F') * v + v = 0 := by
+    intro v
+    calc
+      (-1 : F') * v + v = (-1 : F') * v + (1 : F') * v := by
+        rw [VectorSpace'.one_mul v]
+      _ = ((-1 : F') + (1 : F')) * v := by
+        rw [VectorSpace'.add_mul]
+      _ = (0 : F') * v := by rw [← _root_.neg_add_cancel]
+      _ = 0 := by rw [VectorSpace'.zero_mul]
+  end
+  ```
+
+```lean
+end LADR
+```
