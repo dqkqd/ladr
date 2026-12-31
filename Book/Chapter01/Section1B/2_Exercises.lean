@@ -16,12 +16,16 @@ variable {V : Type*} (F : Type*) [Field F]
   [Add V] [Zero V] [Neg V] [HMul F V V] [VectorSpace F V]
 ```
 
-: 1. Prove that $`-(-v) = v` for all $`v \in V`
+*1.* Prove that $`-(-v) = v` for all $`v \in V`
+
+: Proof
 
   $`-v` has two additive inverses:
     - $`-(-v)`: because $`-(-v) + (-v) = 0`
     - $`v`: because $`v + (-v) = 0`
   Therefore they must be equal.
+
+: Lean Proof
 
   ```lean
   include F
@@ -35,12 +39,18 @@ variable {V : Type*} (F : Type*) [Field F]
       rw [neg_add_cancel F]
   ```
 
-: 2. Suppose $`a \in F, v \in V`, and $`av = 0`. Prove that $`a = 0` or $`v = 0`
+  $`\blacksquare`
+
+*2.* Suppose $`a \in F, v \in V`, and $`av = 0`. Prove that $`a = 0` or $`v = 0`
+
+: Proof
 
   Suppose $`a \ne 0`, because $`a` is an element of a Field, there exists $`a⁻¹`
   such that $`aa⁻¹ = 1`.
   So, we have
   $$`v = 1v = (aa⁻¹)v = a⁻¹(av) = a⁻¹0 = 0`
+
+: Lean Proof
 
   ```lean
   example: ∀ a : F, ∀ v: V, a * v  = 0 → a = 0 ∨ v = 0 := by
@@ -59,7 +69,11 @@ variable {V : Type*} (F : Type*) [Field F]
       _ = 0 := by rw [mul_zero]
   ```
 
-: 3. Suppose $`v, w \in V`, Explain why there exists a unique $`x \in V` such that $`v + 3x = w`.
+  $`\blacksquare`
+
+*3.* Suppose $`v, w \in V`, Explain why there exists a unique $`x \in V` such that $`v + 3x = w`.
+
+: Proof
 
   Exists $`x`: Take $`x = 3⁻¹(w - v)`, we have
     $$`
@@ -69,6 +83,16 @@ variable {V : Type*} (F : Type*) [Field F]
       &= v + 1(w - v) = v + w - v = (v + -v) + w = 0 + w = w
     \end{aligned}
     `
+
+  $`x` is unique: Suppose there are $`x` and $`y` satisfy the requirement
+    $$`
+    \begin{aligned}
+    x &= 3⁻¹(3x) = 3⁻¹(3x + 0) = 3⁻¹(3x + v - v) \\
+      &= 3⁻¹(w - v) = 3⁻¹(3y + v - v) = 3⁻¹(3y + 0) = 3⁻¹(3y) = y
+    \end{aligned}
+    `
+
+: Lean Proof
 
   ```lean
   -- assump F is R or C, so this holds true
@@ -90,17 +114,7 @@ variable {V : Type*} (F : Type*) [Field F]
       _ = (-v + v) + w := by rw [add_comm F v]
       _ = 0 + w := by rw [neg_add_cancel F]
       _ = w := by rw [zero_add F]
-  ```
 
-  $`x` is unique: Suppose there are $`x` and $`y` satisfy the requirement
-    $$`
-    \begin{aligned}
-    x &= 3⁻¹(3x) = 3⁻¹(3x + 0) = 3⁻¹(3x + v - v) \\
-      &= 3⁻¹(w - v) = 3⁻¹(3y + v - v) = 3⁻¹(3y + 0) = 3⁻¹(3y) = y
-    \end{aligned}
-    `
-
-  ```lean
   include F
   example: ∀ v w x y: V,
     v + (3 : F) * x = w → v + (3 : F) * y = w → x = y := by
@@ -130,13 +144,19 @@ variable {V : Type*} (F : Type*) [Field F]
       _ = y := by rw [one_mul y]
   ```
 
-: 4. The empty set is not a vector space. The empty set fails to satisfy only one
+  $`\blacksquare`
+
+*4.* The empty set is not a vector space. The empty set fails to satisfy only one
 of the requirements listed in the definition of a vector space. Which one?
 
-  That is the additive identity one, the empty set does not contain the zero element.
+: Proof
 
-: 5. Show that in the definition of a vector space, the additive inverse condition can be replaced with the condition that
-  $`0v = 0` for all $`v \in V`.
+  That is the additive identity one, the empty set does not contain the zero element. $`\blacksquare`
+
+*5.* Show that in the definition of a vector space, the additive inverse condition can be replaced with the condition that
+$`0v = 0` for all $`v \in V`.
+
+: Proof
 
   We have
   $$`
@@ -148,6 +168,7 @@ of the requirements listed in the definition of a vector space. Which one?
   `
   So $`(-1)v` is the additive inverse in the vector space $`V`.
 
+: Lean Proof
 
   ```lean
   class VectorSpace'
@@ -186,47 +207,53 @@ of the requirements listed in the definition of a vector space. Which one?
   end
   ```
 
-: 6. Let $`\infty` and $`-\infty` denote two distinct objects, neither of which is in ℝ.
+  $`\blacksquare`
+
+*6.* Let $`\infty` and $`-\infty` denote two distinct objects, neither of which is in ℝ.
 Define an addition and scalar multipliation on $`ℝ \cup \{ \infty, -\infty \}`
 as you could guess from the notation. Specifically, the sum and product of two real
 numbers is as usual, and for $`t \in ℝ` define
 
-  $$`
-  t\infty =
-  \begin{cases}
-  -\infty & \text{if } t < 0, \\
-  0 &  \text{if } t = 0, \\
-  \infty & \text{if } t > 0, \\
-  \end{cases}
+$$`
+t\infty =
+\begin{cases}
+-\infty & \text{if } t < 0, \\
+0 &  \text{if } t = 0, \\
+\infty & \text{if } t > 0, \\
+\end{cases}
 
-  \quad
+\quad
 
-  t(-\infty) =
-  \begin{cases}
-  \infty & \text{if } t < 0, \\
-  0 & \text{if } t = 0, \\
-  -\infty & \text{if } t > 0, \\
-  \end{cases}
-  `
+t(-\infty) =
+\begin{cases}
+\infty & \text{if } t < 0, \\
+0 & \text{if } t = 0, \\
+-\infty & \text{if } t > 0, \\
+\end{cases}
+`
 
-  and
+and
 
-  $$`
-  \begin{aligned}
-  &t + \infty = \infty + t = \infty + \infty = \infty, \\
-  &t + (-\infty) = (-\infty) + t = (-\infty) + (-\infty) = -\infty, \\
-  &\infty + (-\infty) = (-\infty) + \infty = 0.
-  \end{aligned}
-  `
+$$`
+\begin{aligned}
+&t + \infty = \infty + t = \infty + \infty = \infty, \\
+&t + (-\infty) = (-\infty) + t = (-\infty) + (-\infty) = -\infty, \\
+&\infty + (-\infty) = (-\infty) + \infty = 0.
+\end{aligned}
+`
 
-  With these operations of addition and scalar multiplication,
-  is $`ℝ \cup \{ \infty, -\infty \}` a vector space over ℝ? Explain.
+With these operations of addition and scalar multiplication,
+is $`ℝ \cup \{ \infty, -\infty \}` a vector space over ℝ? Explain.
+
+: Proof
 
   No $`ℝ \cup \{ \infty, -\infty \}` does not satisfy the associativity property,
   so it cannot be a vector space over ℝ.
   $$`((-\infty) + \infty) + \infty = 0 + \infty = \infty`
   and
   $$`(-\infty) + (\infty + \infty) = (-\infty) + \infty = 0`
+
+: Lean Proof
 
   ```lean
   inductive RCup
@@ -268,6 +295,8 @@ numbers is as usual, and for $`t \in ℝ` define
     intro h
     contradiction
   ```
+
+  $`\blacksquare`
 
 ```lean -show
 end LADR

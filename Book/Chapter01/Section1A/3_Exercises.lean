@@ -17,36 +17,50 @@ open Lists
 open Real
 ```
 
-: 1. Show that $`α + β = β + α` for all $`α,β ∈ ℂ`.
+*1.* Show that $`α + β = β + α` for all $`α,β ∈ ℂ`.
 
-  This is proved in {ref "complex-numbers-commutativity"}[Complex Numbers Commutativity].
+: Proof
 
-: 2. Show that $`(α + β) + γ = α + (β + γ)` for all $`α,β,γ ∈ ℂ`.
+  This is proved in {ref "complex-numbers-commutativity"}[Complex Numbers Commutativity]. $`\blacksquare`
 
-  This is proved in {ref "complex-numbers-associativity"}[Complex Numbers Associativity].
+*2.* Show that $`(α + β) + γ = α + (β + γ)` for all $`α,β,γ ∈ ℂ`.
 
+: Proof
 
-: 3. Show that $`(αβ)γ = α(βγ)` for all $`α,β,γ ∈ ℂ`.
-
-  This is proved in {ref "complex-numbers-associativity"}[Complex Numbers Associativity].
-
-: 4. Show that $`γ(α + β) = γα + γβ` for all $`α,β,γ ∈ ℂ`.
-
-  This is proved in {ref "complex-numbers-distrib"}[Complex Numbers Distributive property].
-
-: 5. Show that for every $`α ∈ ℂ` there exists a unique $`β ∈ ℂ` such that $`α + β = 0`.
-
-  This is proved in {ref "complex-numbers-add-inverse"}[Complex Numbers Additive inverse].
-
-: 6. Show that for every $`α ∈ ℂ` and $`α ≠ 0`, there exists a unique $`β ∈ ℂ` such that $`αβ = 1`.
-
-  This is proved in {ref "complex-numbers-mul-inverse"}[Complex Numbers Multiplicative inverse].
+  This is proved in {ref "complex-numbers-associativity"}[Complex Numbers Associativity]. $`\blacksquare`
 
 
-: 7. Show that
+*3.* Show that $`(αβ)γ = α(βγ)` for all $`α,β,γ ∈ ℂ`.
 
-  $$`\frac{-1 + \sqrt{3}i}{2}` is a cube root of 1
+: Proof
 
+  This is proved in {ref "complex-numbers-associativity"}[Complex Numbers Associativity]. $`\blacksquare`
+
+*4.* Show that $`γ(α + β) = γα + γβ` for all $`α,β,γ ∈ ℂ`.
+
+: Proof
+
+  This is proved in {ref "complex-numbers-distrib"}[Complex Numbers Distributive property]. $`\blacksquare`
+
+*5.* Show that for every $`α ∈ ℂ` there exists a unique $`β ∈ ℂ` such that $`α + β = 0`.
+
+: Proof
+
+  This is proved in {ref "complex-numbers-add-inverse"}[Complex Numbers Additive inverse]. $`\blacksquare`
+
+*6.* Show that for every $`α ∈ ℂ` and $`α ≠ 0`, there exists a unique $`β ∈ ℂ` such that $`αβ = 1`.
+
+: Proof
+
+  This is proved in {ref "complex-numbers-mul-inverse"}[Complex Numbers Multiplicative inverse]. $`\blacksquare`
+
+
+*7.* Show that
+
+$$`\frac{-1 + \sqrt{3}i}{2}` is a cube root of 1
+
+
+: Lean Proof
 
   ```lean
   example: (⟨-1/2, √3/2⟩: ℂ) ^ 3 = 1 := by
@@ -57,7 +71,11 @@ open Real
     simp [pow_succ]
     linear_combination (-√3/8) * h
   ```
-: 8. Find two distinct square roots of $`i`.
+
+  $`\blacksquare`
+*8.* Find two distinct square roots of $`i`.
+
+: Proof
 
   Suppose $`(a + bi)^{2} = i`, we have
   $$`
@@ -77,6 +95,8 @@ open Real
   \end{aligned}
   `
 
+: Lean Proof
+
   ```lean
   example: (⟨√2/2, √2/2⟩: ℂ) ^ 2 = ⟨0, 1⟩  := by
     have h : √2 ^ 2 = 2 := Real.sq_sqrt'
@@ -93,9 +113,15 @@ open Real
     linear_combination (1/2) * h
   ```
 
-: 9. Find $`x ∈ ℝ^{4}` such that $`(4,-3,1,7) + 2x = (5,9,-6,8)`
+  $`\blacksquare`
+
+*9.* Find $`x ∈ ℝ^{4}` such that $`(4,-3,1,7) + 2x = (5,9,-6,8)`
+
+: Proof
 
   $$`x = ((5,9,-6,8) - (4,-3,1,7)) / 2 = (0.5,6,-3.5,0.5)`
+
+: Lean Proof
 
   ```lean
   example (x : (Fn ℝ 4)):
@@ -108,9 +134,13 @@ open Real
         fin_cases i <;> simp <;> ring
   ```
 
-: 10. Explain why there does not exist $`γ ∈ ℂ` such that
+  $`\blacksquare`
 
-  $$`γ(2-3i,5+4i,-6+7i) = (12-5i,7+22i,-32-9i)`
+*10.* Explain why there does not exist $`γ ∈ ℂ` such that
+
+$$`γ(2-3i,5+4i,-6+7i) = (12-5i,7+22i,-32-9i)`
+
+: Proof
 
   Suppose $`γ = a + bi`, from the first element, we have $`(a + bi)(2 - 3i) = (12 - 5i)`
   $$`
@@ -140,6 +170,8 @@ open Real
 
   This is a contradiction.
 
+: Lean Proof
+
   ```lean
   example:
     ¬ ∃ γ : ℂ,
@@ -161,7 +193,11 @@ open Real
         linarith
   ```
 
-: 11. Show that $`(x + y) + z = x + (y + z)` for all $`x,y,z ∈ F^{n}`.
+  $`\blacksquare`
+
+*11.* Show that $`(x + y) + z = x + (y + z)` for all $`x,y,z ∈ F^{n}`.
+
+: Lean Proof
 
   ```lean
   example [Field F] :
@@ -171,7 +207,11 @@ open Real
       exact add_assoc (x i) (y i) (z i)
   ```
 
-: 12. Show that $`(ab)x = a(bx)` for all $`x ∈ F^{n}` and $`a,b ∈ F `
+  $`\blacksquare`
+
+*12.* Show that $`(ab)x = a(bx)` for all $`x ∈ F^{n}` and $`a,b ∈ F `
+
+: Lean Proof
 
   ```lean
   example [Field F] :
@@ -181,7 +221,11 @@ open Real
       exact mul_assoc a b (x i)
   ```
 
-: 13. Show that $`1x = x` for all $`x ∈ F^{n}`.
+  $`\blacksquare`
+
+*13.* Show that $`1x = x` for all $`x ∈ F^{n}`.
+
+: Lean Proof
 
   ```lean
   example [Field F] :
@@ -191,7 +235,11 @@ open Real
       exact one_mul (x i)
   ```
 
-: 14. Show that $`α(x + y) = αx + αy` for all $`α ∈ F`, $`x, y ∈ F^{n}`.
+  $`\blacksquare`
+
+*14.* Show that $`α(x + y) = αx + αy` for all $`α ∈ F`, $`x, y ∈ F^{n}`.
+
+: Lean Proof
 
   ```lean
   example [Field F] :
@@ -201,7 +249,11 @@ open Real
       exact mul_add α (x i) (y i)
   ```
 
-: 15. Show that $`(a + b)x = ax + bx` for all $`a, b ∈ F`, $`x ∈ F^{n}`.
+  $`\blacksquare`
+
+*15.* Show that $`(a + b)x = ax + bx` for all $`a, b ∈ F`, $`x ∈ F^{n}`.
+
+: Lean Proof
 
   ```lean
   example [Field F] :
@@ -210,6 +262,8 @@ open Real
       funext i
       exact add_mul a b (x i)
   ```
+
+  $`\blacksquare`
 
 ```lean -show
 end LADR
