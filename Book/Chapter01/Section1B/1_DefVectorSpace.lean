@@ -134,6 +134,10 @@ abbrev FInf := ℕ → F
 
 # $`F^{S}`
 
+%%%
+tag := "$`F^{S}`"
+%%%
+
 : If $`S` is a set, then $`F^{S}` denotes the set of functions from $`S` to $`F`.
   ```lean
   abbrev FS (S : Type*) := S → F

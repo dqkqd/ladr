@@ -2,6 +2,7 @@ import VersoManual
 
 import Mathlib.Basic.Real.Basic
 
+import Book.Chapter01.Section1A.«1_ComplexNumbers»
 import Book.Chapter01.Section1B.«1_DefVectorSpace»
 
 open Verso.Genre Manual
@@ -11,6 +12,7 @@ open Verso.Genre.Manual.InlineLean
 
 ```lean -show
 namespace LADR
+open Complex
 open VectorSpace
 variable {V : Type*} (F : Type*) [Field F]
   [Add V] [Zero V] [Neg V] [HMul F V V] [VectorSpace F V]
@@ -297,6 +299,235 @@ is $`ℝ \cup \{ \infty, -\infty \}` a vector space over ℝ? Explain.
   ```
 
   $`\blacksquare`
+
+*7.* Suppose $`S` is a nonempty set. Let $`V^{S}` denote the set of functions from
+  $`S` to $`V`. Define a natural addition and scalar multiplication on $`V^{S}`, and
+  show that $`V^{S}` is a vector space with these definitions.
+
+: Proof
+
+  This is proved in {ref "$`F^{S}`"}[$`F^{S}` is a vector space] $`\blacksquare`.
+
+*8.* Suppose $`V` is a real vector space.
+
+ - The _complexification_ of $`V`, denoted by $`V_{C}`, equals $`V\times V`. An element
+ of $`V_{C}` is an ordered pair $`(u,v)`, where $`u,v \in V`, but we write this as
+ $`u + iv`.
+
+ - Addition on $`V_{C}` is defined by
+   $$`(u_1 + iv_1) + (u_2 + iv_2) = (u_1 + u_2) + i(v_1 + v_2)`
+   for all $`u_1,v_1,u_2,v_2 \in V`.
+
+ - Complex scalar multiplication on $`V_{C}` is defined by
+   $$`(a + bi)(u + iv) = (au - bv) + i(av + bu)`
+   for all $`a,b \in ℝ` and all $`u,v \in V`.
+
+Prove that $`V_{C}` is a complex vector space.
+
+: Lean Proof
+
+  ```lean
+  -- VR is a real vector space
+  variable (VR : Type*)
+    [Add VR] [Zero VR] [Neg VR] [HMul ℝ VR VR]
+    [VectorSpace ℝ VR]
+
+  -- complexification V
+  abbrev VC := VR×VR
+
+  instance : Add (VC VR) where
+    add u v := ⟨u.1 + v.1, u.2 + v.2⟩
+
+  instance : Zero (VC VR) where
+    zero := ⟨0, 0⟩
+
+  instance : HMul ℂ (VC VR) (VC VR) where
+    hMul c v
+      := ⟨c.re * v.1 - c.im * v.2, c.re * v.2 + c.im * v.1⟩
+
+
+  omit F [Field F] in lemma neg_mul_eq_neg_mul':
+    ∀ c : ℝ, ∀ u : VR, (-c) * u = -(c * u) := by
+    intro c u
+    calc
+      (-c) * u = (-1 * c) * u := by ring
+      _ = (-1 : ℝ) * (c * u) := by
+        rw [VectorSpace.mul_assoc]
+      _ = -(c * u) := by rw [minus_one_mul]
+
+  instance : VectorSpace ℂ (VC VR) where
+
+    add_comm u v := by
+      ext <;> apply VectorSpace.add_comm ℝ
+
+    add_assoc u v w := by
+      ext <;> apply VectorSpace.add_assoc ℝ
+
+    mul_assoc a b v := by
+      ext
+      . calc
+          (a * b * v).1 =
+            ((a * b).re * v.1 - (a * b).im * v.2) := rfl
+          _ = (a.re * b.re - a.im * b.im) * v.1
+            - (a.re * b.im + a.im * b.re) * v.2 := by simp
+          _ = (a.re * b.re - a.im * b.im) * v.1
+            + -(a.re * b.im + a.im * b.re) * v.2 := by
+              rw [neg_mul_eq_neg_mul']; rfl
+          _ = (a.re * b.re + -a.im * b.im) * v.1
+              + (-a.re * b.im + -a.im * b.re) * v.2
+              := by ring
+          _ = a.re * b.re * v.1 + -a.im * b.im * v.1
+              + (-a.re * b.im * v.2 + -a.im * b.re * v.2)
+              := by simp [VectorSpace.add_mul]
+          _ = a.re * b.re * v.1 + a.re * -b.im * v.2
+              + (-a.im * b.re * v.2 + -a.im * b.im * v.1)
+              := by
+                simp [← VectorSpace.add_assoc ℝ,
+                  VectorSpace.add_comm ℝ]
+          _ = a.re * (b.re * v.1 + -b.im * v.2)
+              + -a.im * (b.re * v.2 + b.im * v.1)
+              := by
+                rw [
+                  VectorSpace.mul_assoc a.re,
+                  VectorSpace.mul_assoc a.re,
+                  VectorSpace.mul_assoc (-a.im),
+                  VectorSpace.mul_assoc (-a.im),
+                  VectorSpace.mul_add,
+                  VectorSpace.mul_add
+                  ]
+          _ = a.re * (b.re * v.1 + -(b.im * v.2))
+              + -(a.im * (b.re * v.2 + b.im * v.1)) := by
+              simp [← neg_mul_eq_neg_mul']
+          _ = (a * (b * v)).1 := rfl
+
+      .
+        calc
+          (a * b * v).2 =
+            ((a * b).re * v.2 + (a * b).im * v.1) := rfl
+          _ = (a.re * b.re - a.im * b.im) * v.2
+            + (a.re * b.im + a.im * b.re) * v.1 := by simp
+          _ = (a.re * b.re + a.im * -b.im) * v.2
+            + (a.re * b.im + a.im * b.re) * v.1 := by ring
+          _ = a.re * b.re * v.2 + a.im * -b.im * v.2
+            + (a.re * b.im * v.1 + a.im * b.re * v.1) := by
+              simp only [VectorSpace.add_mul]
+          _ = a.re * b.re * v.2 + a.re * b.im * v.1
+            + (a.im * b.re * v.1 + a.im * -b.im * v.2)
+            := by
+              simp [← VectorSpace.add_assoc ℝ,
+                    VectorSpace.add_comm ℝ]
+          _ = a.re * (b.re * v.2 + b.im * v.1)
+            + a.im * (b.re * v.1 + -b.im * v.2)
+            := by
+              rw [VectorSpace.mul_assoc a.re,
+                  VectorSpace.mul_assoc a.re,
+                  VectorSpace.mul_assoc a.im,
+                  VectorSpace.mul_assoc a.im,
+                  VectorSpace.mul_add a.re,
+                  VectorSpace.mul_add a.im,
+                  ]
+          _ = a.re * (b.re * v.2 + b.im * v.1)
+            + a.im * (b.re * v.1 + -(b.im * v.2)) := by
+              rw [← neg_mul_eq_neg_mul']
+          _ = (a * (b * v)).2 := rfl
+
+    zero_add v := by
+      ext <;> apply VectorSpace.zero_add ℝ
+
+    neg_add_cancel v := by
+      ext <;> apply VectorSpace.neg_add_cancel ℝ
+
+    one_mul v := by
+      have h: (-0 : VR) = (0 : VR) := by
+        calc
+            (-0 : VR) = 0 + -0 := by rw [zero_add ℝ]
+            _ = -0 + 0 := by rw [add_comm ℝ]
+            _ = 0 := by rw [neg_add_cancel ℝ]
+      ext
+      . calc
+          ((1 : ℂ) * v).1 = (1 : ℝ) * v.1 - (0 : ℝ) * v.2 :=
+            rfl
+          _ = v.1 - 0 := by
+            rw [one_mul v.1, VectorSpace.zero_mul]
+          _ = v.1 + -0 := rfl
+          _ = v.1 + 0 := by rw [h]
+          _ = v.1 := by
+            rw [add_comm ℝ, zero_add ℝ]
+      . calc
+        ((1 : ℂ) * v).2 = (1: ℝ) * v.2 + (0 : ℝ) * v.1 :=
+          rfl
+        _ = v.2 + 0 := by
+            rw [one_mul v.2, VectorSpace.zero_mul]
+        _ = v.2 := by
+            rw [add_comm ℝ, zero_add ℝ]
+
+    mul_add a v u := by
+      ext
+      . calc
+        (a * (v + u)).1 =
+          a.re * (v.1 + u.1) + -(a.im * (v.2 + u.2)) := rfl
+        _ = a.re * (v.1 + u.1) + -a.im * (v.2 + u.2) := by
+          rw [neg_mul_eq_neg_mul']
+        _ = a.re * v.1
+          + a.re * u.1 + (-a.im * v.2 + -a.im * u.2) := by
+          simp only [VectorSpace.mul_add]
+        _ = (a.re * v.1 + -a.im * v.2)
+          + (a.re * u.1 + -a.im * u.2) := by
+          simp [← VectorSpace.add_assoc ℝ,
+                VectorSpace.add_comm ℝ]
+        _ = (a.re * v.1 - a.im * v.2)
+          + (a.re * u.1 - a.im * u.2) := by
+          simp [neg_mul_eq_neg_mul']
+          rfl
+        _ = (a * v + a * u).1 := rfl
+      . calc
+        (a * (v + u)).2
+          = a.re * (v.2 + u.2) + a.im * (v.1 + u.1) := rfl
+        _ = a.re * v.2 + a.re * u.2
+          + (a.im * v.1 + a.im * u.1) := by
+          simp only [VectorSpace.mul_add]
+        _ = a.re * v.2 + a.im * v.1
+          + (a.re * u.2 + a.im * u.1) := by
+          simp [← VectorSpace.add_assoc ℝ,
+                VectorSpace.add_comm ℝ]
+        _ = (a * v + a * u).2 := rfl
+
+    add_mul a b v := by
+      ext
+      . calc
+          ((a + b) * v).1
+            = (a.re + b.re) * v.1 + -((a.im + b.im) * v.2) :=
+            rfl
+          _ = (a.re + b.re) * v.1 + -(a.im + b.im) * v.2 := by
+            simp [← neg_mul_eq_neg_mul']
+          _ = (a.re + b.re) * v.1
+            + (-a.im + -b.im) * v.2 := by ring
+          _ = a.re * v.1 + b.re * v.1
+            + (-a.im * v.2 + -b.im * v.2) := by
+            simp only [VectorSpace.add_mul]
+          _ = a.re * v.1 + -a.im * v.2
+            + (b.re * v.1 + -b.im * v.2) := by
+            simp [← VectorSpace.add_assoc ℝ,
+                VectorSpace.add_comm ℝ]
+          _ = a.re * v.1 + -(a.im * v.2)
+            + (b.re * v.1 + -(b.im * v.2)) := by
+            simp [neg_mul_eq_neg_mul']
+          _ = (a * v + b * v).1 := rfl
+      . calc
+          ((a + b) * v).2
+            = (a.re + b.re) * v.2 + (a.im + b.im) * v.1 := rfl
+          _ = a.re * v.2 + b.re * v.2
+            + (a.im * v.1 + b.im * v.1) := by
+            simp only [VectorSpace.add_mul]
+          _ = a.re * v.2 + a.im * v.1
+            + (b.re * v.2 + b.im * v.1) := by
+            simp [← VectorSpace.add_assoc ℝ,
+                VectorSpace.add_comm ℝ]
+          _ = (a * v + b * v).2 := rfl
+  ```
+
+  $`\blacksquare`
+
 
 ```lean -show
 end LADR
