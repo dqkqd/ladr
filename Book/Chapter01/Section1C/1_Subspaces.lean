@@ -448,3 +448,7 @@ such that $`f'(2) = b` is a subspace of $`R^{(0,3)}` if and only if $`b = 0`.
   ```
 
   $`\blacksquare`
+
+```lean -show
+end LADR
+```
