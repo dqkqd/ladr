@@ -9,3 +9,40 @@
     padding: 0.1em 0.3em;
     border-radius: 3px;
 }
+
+@media screen and (max-width: 700px) {
+    :root {
+        --verso-mobile-font-size: 14px;
+    }
+
+    #search-wrapper {
+        display: none;
+    }
+
+    .header-title-wrapper {
+        min-width: 0;
+    }
+
+    .header-title {
+        font-size: 1.15rem;
+        margin-right: 0.75rem;
+    }
+
+    .header-title h1 {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    main h1 {
+        font-size: 1.8rem;
+    }
+
+    main h2 {
+        font-size: 1.4rem;
+    }
+
+    main h3 {
+        font-size: 1.2rem;
+    }
+}
