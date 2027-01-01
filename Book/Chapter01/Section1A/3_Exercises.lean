@@ -1,4 +1,5 @@
 import VersoManual
+import Book.VersoLean
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FinCases
 
@@ -6,7 +7,7 @@ import Book.Chapter01.Section1A.«1_ComplexNumbers»
 import Book.Chapter01.Section1A.«2_Lists»
 
 open Verso.Genre Manual
-open Verso.Genre.Manual.InlineLean
+open Book
 
 #doc (Manual) "Exercises 1A" =>
 

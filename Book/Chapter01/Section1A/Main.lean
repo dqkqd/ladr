@@ -1,10 +1,11 @@
 import VersoManual
+import Book.VersoLean
 import Book.Chapter01.Section1A.«1_ComplexNumbers»
 import Book.Chapter01.Section1A.«2_Lists»
 import Book.Chapter01.Section1A.«3_Exercises»
 
 open Verso.Genre Manual
-open Verso.Genre.Manual.InlineLean
+open Book
 
 #doc (Manual) "ℝⁿ and ℂⁿ" =>
 

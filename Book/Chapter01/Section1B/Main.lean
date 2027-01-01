@@ -1,9 +1,10 @@
 import VersoManual
+import Book.VersoLean
 import Book.Chapter01.Section1B.«1_DefVectorSpace»
 import Book.Chapter01.Section1B.«2_Exercises»
 
 open Verso.Genre Manual
-open Verso.Genre.Manual.InlineLean
+open Book
 
 #doc (Manual) "Definition of Vector Space" =>
 

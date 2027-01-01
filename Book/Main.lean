@@ -1,8 +1,9 @@
 import VersoManual
+import Book.VersoLean
 import Book.Chapter01.Main
 
 open Verso.Genre Manual
-open Verso.Genre.Manual.InlineLean
+open Book
 
 set_option pp.rawOnError true
 

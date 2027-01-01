@@ -1,4 +1,5 @@
 import VersoManual
+import Book.VersoLean
 
 import Mathlib.Basic.Real.Basic
 
@@ -6,7 +7,7 @@ import Book.Chapter01.Section1A.«1_ComplexNumbers»
 import Book.Chapter01.Section1B.«1_DefVectorSpace»
 
 open Verso.Genre Manual
-open Verso.Genre.Manual.InlineLean
+open Book
 
 #doc (Manual) "Exercises 1B" =>
 

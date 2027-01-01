@@ -1,10 +1,11 @@
 import VersoManual
+import Book.VersoLean
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
 open Verso.Genre Manual
-open Verso.Genre.Manual.InlineLean
+open Book
 
 #doc (Manual) "Complex Numbers" =>
 

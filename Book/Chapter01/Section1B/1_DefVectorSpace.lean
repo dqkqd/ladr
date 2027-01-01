@@ -1,4 +1,5 @@
 import VersoManual
+import Book.VersoLean
 
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Basic.Real.Basic
@@ -6,7 +7,7 @@ import Mathlib.Basic.Real.Basic
 import Book.Chapter01.Section1A.«2_Lists»
 
 open Verso.Genre Manual
-open Verso.Genre.Manual.InlineLean
+open Book
 
 #doc (Manual) "Definition of Vector Space" =>
 

@@ -1,9 +1,10 @@
 import VersoManual
+import Book.VersoLean
 import Book.Chapter01.Section1A.Main
 import Book.Chapter01.Section1B.Main
 
 open Verso.Genre Manual
-open Verso.Genre.Manual.InlineLean
+open Book
 
 #doc (Manual) "Vector Spaces" =>
 

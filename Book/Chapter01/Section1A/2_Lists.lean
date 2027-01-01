@@ -1,11 +1,12 @@
 import VersoManual
+import Book.VersoLean
 import Mathlib.Algebra.Field.MinimalAxioms
 import Mathlib.Data.Fin.VecNotation
 
 import Book.Chapter01.Section1A.«1_ComplexNumbers»
 
 open Verso.Genre Manual
-open Verso.Genre.Manual.InlineLean
+open Book
 
 #doc (Manual) "Lists" =>
 
