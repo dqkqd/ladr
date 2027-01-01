@@ -17,17 +17,15 @@ import Book.Chapter01.Section1A.«2_Lists»
 open Verso.Genre Manual
 open Book
 
-#doc (Manual) "Subspaces" =>
+#doc (Manual) "Subspaces Definition" =>
 
 ```lean -show
 namespace LADR
 ```
 
-# Definition
-
 A subset $`U` of a vector space $`V` is called a subspace of $`V` if $`U` is also a vector space.
 
-## Condition for a subspace.
+# Condition for a subspace.
 
 A subset $`U`  of $`V` is a subspace if it satisfies three conditions
 
@@ -54,7 +52,7 @@ instance : CoeSort (Subspace F V) (Type _) where
 example (u : U) : V := u.val
 ```
 
-### {lean}`Subspace` is a vector space.
+## {lean}`Subspace` is a vector space.
 
 : Proof
   - Because $`0 \in U`, so additive identity property is satisfied.
@@ -103,7 +101,7 @@ example (u : U) : V := u.val
     add_mul _ _ _ := Subtype.ext (VectorSpace.add_mul _ _ _)
   ```
 
-## Examples of subspace
+# Examples
 
 *a.* If $`b \in F`, then
 
