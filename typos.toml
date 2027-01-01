@@ -1,0 +1,3 @@
+[default.extend-words]
+# Math variables in the book (e.g. "ba" in equations) are legitimate.
+ba = "ba"
